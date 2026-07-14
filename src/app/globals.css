@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Warm Studio palette */
+  --color-cream: #faf7f1;
+  --color-cream-2: #f1eae0;
+  --color-paper: #ffffff;
+  --color-ink: #1c1812;
+  --color-ink-2: #57503f;
+  --color-ink-3: #8a8271;
+  --color-amber: #f2a900;
+  --color-amber-2: #d89000;
+  --color-cinema: #14110c;
+  --color-cinema-2: #262015;
+  --color-bone: #f5efe3;
+  --color-bone-2: #b7ac97;
+  --color-line: rgba(28, 24, 18, 0.1);
+  --color-line-dark: rgba(245, 239, 227, 0.14);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-display: var(--font-zain), var(--font-plex), sans-serif;
+  --font-body: var(--font-plex), sans-serif;
+  --font-mono: var(--font-mono-plex), monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --shadow-soft: 0 1px 2px rgba(28, 24, 18, 0.04), 0 8px 24px -8px rgba(28, 24, 18, 0.12);
+  --shadow-lift: 0 2px 4px rgba(28, 24, 18, 0.06), 0 20px 48px -16px rgba(28, 24, 18, 0.22);
+  --shadow-phone: 0 24px 64px -20px rgba(28, 24, 18, 0.38);
+
+  --radius-card: 1.5rem;
+  --radius-frame: 2rem;
+
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-marquee-slow: marquee 52s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+
+/* Display type rhythm — Zain renders tall Arabic; tighten */
+.font-display {
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+/* film grain over dark sections */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* timecode kicker chip */
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* hide scrollbars on decorative scrollers */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* marquee pause on hover */
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button, a, [role="button"] { cursor: pointer; touch-action: manipulation; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track { animation: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

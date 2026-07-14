@@ -39,3 +39,27 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# --- project additions ---------------------------------------------
+
+# Claude / AI-agent files
+CLAUDE.md
+AGENTS.md
+.claude/
+.cursor/
+.aider*
+.roomodes
+
+# markdown docs (not needed to build or run)
+*.md
+
+# keep the env template tracked (the .env* rule above would hide it)
+!.env.example
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log

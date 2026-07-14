@@ -1,0 +1,263 @@
+"use client";
+
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+  type MouseEvent,
+} from "react";
+import Image from "next/image";
+import { useLang } from "@/lib/i18n";
+import { testimonialsSection, testimonials } from "@/lib/content";
+import { SectionHead } from "@/components/ui";
+import SmartVideo from "@/components/SmartVideo";
+import Icon from "@/components/Icon";
+
+/**
+ * Pseudo-3D deck: the active card sits front and center; neighbours
+ * shrink, lift up and fall back with a slight turn — depth instead of a
+ * flat slider. Swipe, arrows and keyboard all work.
+ */
+export default function Testimonials() {
+  const { t, dir } = useLang();
+  const [active, setActive] = useState(1);
+  const [interacted, setInteracted] = useState(false);
+  const [narrow, setNarrow] = useState(false);
+  const [drag, setDrag] = useState(0);
+  const hovering = useRef(false);
+  const dragStart = useRef<number | null>(null);
+  const moved = useRef(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px)");
+    const apply = () => setNarrow(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
+  const count = testimonials.length;
+  const go = useCallback(
+    (delta: number) => {
+      setActive((a) => Math.min(count - 1, Math.max(0, a + delta)));
+    },
+    [count]
+  );
+
+  /* gentle autoplay until first interaction */
+  useEffect(() => {
+    if (interacted) return;
+    const idInt = window.setInterval(() => {
+      if (hovering.current || document.hidden) return;
+      setActive((a) => (a + 1) % count);
+    }, 6000);
+    return () => window.clearInterval(idInt);
+  }, [interacted, count]);
+
+  const onPointerDown = (e: PointerEvent) => {
+    dragStart.current = e.clientX;
+    moved.current = false;
+  };
+  const onPointerMove = (e: PointerEvent) => {
+    if (dragStart.current === null) return;
+    const dx = e.clientX - dragStart.current;
+    if (Math.abs(dx) > 8) moved.current = true;
+    setDrag(dx);
+  };
+  const endDrag = (e: PointerEvent) => {
+    if (dragStart.current === null) return;
+    const dx = e.clientX - dragStart.current;
+    dragStart.current = null;
+    setDrag(0);
+    if (Math.abs(dx) > 55) {
+      setInteracted(true);
+      go(dx < 0 ? 1 : -1);
+    }
+  };
+  /** a real drag must not trigger video play / card select on release */
+  const suppressClickAfterDrag = (e: MouseEvent) => {
+    if (moved.current) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+
+  return (
+    <section
+      id="testimonials"
+      className="scroll-mt-24 overflow-hidden py-16 sm:py-24"
+      aria-label={t(testimonialsSection.title)}
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHead
+          code="00:03"
+          kicker={testimonialsSection.kicker}
+          title={testimonialsSection.title}
+          sub={testimonialsSection.sub}
+        />
+      </div>
+
+      <div
+        className="relative mt-14 h-[460px] cursor-grab select-none active:cursor-grabbing sm:h-[480px]"
+        style={{ perspective: "1500px", touchAction: "pan-y" }}
+        onMouseEnter={() => (hovering.current = true)}
+        onMouseLeave={() => (hovering.current = false)}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onPointerLeave={endDrag}
+        onClickCapture={suppressClickAfterDrag}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") { setInteracted(true); go(1); }
+          if (e.key === "ArrowLeft") { setInteracted(true); go(-1); }
+        }}
+        tabIndex={0}
+        role="group"
+        aria-roledescription="carousel"
+      >
+        {testimonials.map((item, i) => {
+          // fractional offset: the deck tracks the finger while dragging
+          const o = i - active - drag / 480;
+          const abs = Math.abs(o);
+          const hidden = abs > (narrow ? 1.3 : 2.3);
+          const shift = narrow ? 76 : 58;
+          const fade = narrow ? 0.38 : 0.16;
+          const dragging = dragStart.current !== null && drag !== 0;
+          return (
+            <div
+              key={i}
+              aria-hidden={Math.round(o) !== 0}
+              className={`absolute left-1/2 top-0 w-[min(88vw,540px)] ${
+                dragging
+                  ? ""
+                  : "transition-[transform,opacity] duration-[650ms] ease-[cubic-bezier(0.32,0.72,0.24,1)]"
+              }`}
+              style={{
+                zIndex: 20 - Math.round(abs),
+                opacity: hidden ? 0 : Math.max(0, 1 - abs * fade),
+                pointerEvents: hidden ? "none" : "auto",
+                transform: `translateX(calc(-50% + ${o * shift}%)) translateY(${
+                  abs * -26
+                }px) translateZ(${abs * -130}px) rotateY(${o * -5}deg) scale(${
+                  Math.max(0.5, 1 - abs * 0.07)
+                })`,
+                transformStyle: "preserve-3d",
+              }}
+              onClick={() => {
+                if (i !== active) {
+                  setInteracted(true);
+                  setActive(i);
+                }
+              }}
+            >
+              <TCard item={item} active={i === active} onEngage={() => setInteracted(true)} />
+            </div>
+          );
+        })}
+      </div>
+
+      {/* controls — same physical sides in both languages */}
+      <div className="mt-8 flex items-center justify-center gap-4">
+        <button
+          type="button"
+          aria-label="Previous"
+          onClick={() => { setInteracted(true); go(-1); }}
+          disabled={active === 0}
+          className="grid h-12 w-12 place-items-center rounded-full border border-line bg-paper text-ink shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift disabled:opacity-35"
+        >
+          <Icon name="chevronLeft" className="h-5 w-5" />
+        </button>
+        <div className="flex items-center" dir="ltr">
+          {testimonials.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`Go to ${i + 1}`}
+              onClick={() => { setInteracted(true); setActive(i); }}
+              className="group/dot grid h-9 w-8 place-items-center"
+            >
+              <span
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  i === active
+                    ? "w-6 bg-amber-2"
+                    : "w-2 bg-ink/20 group-hover/dot:bg-ink/40"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          aria-label="Next"
+          onClick={() => { setInteracted(true); go(1); }}
+          disabled={active === count - 1}
+          className="grid h-12 w-12 place-items-center rounded-full border border-line bg-paper text-ink shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift disabled:opacity-35"
+        >
+          <Icon name="chevronRight" className="h-5 w-5" />
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function TCard({
+  item,
+  active,
+  onEngage,
+}: {
+  item: (typeof testimonials)[number];
+  active: boolean;
+  onEngage: () => void;
+}) {
+  const { t, dir } = useLang();
+  return (
+    <article
+      className={`flex h-[440px] flex-col gap-5 rounded-frame border border-line bg-paper p-7 shadow-lift transition-shadow sm:h-[450px] sm:p-8 ${
+        active ? "" : "shadow-soft"
+      }`}
+      onClick={active ? onEngage : undefined}
+    >
+      <div className="flex items-center gap-4">
+        <Image
+          src={item.avatar}
+          alt={t(item.name)}
+          width={56}
+          height={56}
+          className="h-14 w-14 rounded-full border border-line object-cover"
+        />
+        <div className="flex min-w-0 flex-col">
+          <span dir={dir} className="truncate font-display text-xl font-extrabold text-ink">
+            {t(item.name)}
+          </span>
+          <span dir={dir} className="truncate text-sm font-medium text-ink-3">
+            {t(item.role)}
+          </span>
+        </div>
+        <span aria-hidden className="ms-auto font-display text-6xl font-black leading-none text-amber">
+          &rdquo;
+        </span>
+      </div>
+
+      <div className="flex min-h-0 flex-1 gap-5">
+        <p
+          dir={dir}
+          className="flex-1 self-start text-start text-[1.02rem] leading-relaxed text-ink-2"
+        >
+          {t(item.quote)}
+        </p>
+        {item.video && (
+          <div className="w-32 shrink-0 self-end sm:w-36">
+            <SmartVideo
+              id={item.video}
+              rounded="rounded-2xl"
+              className="border-[3px] border-ink shadow-phone"
+            />
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
