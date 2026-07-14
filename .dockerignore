@@ -1,0 +1,15 @@
+# keep the build context small — these are rebuilt or not needed in the image
+node_modules
+.next
+.git
+.gitignore
+*.md
+.env
+.env.local
+.env.*.local
+.DS_Store
+npm-debug.log*
+Dockerfile
+.dockerignore
+# NOTE: public/ (incl. public/media) is intentionally NOT ignored —
+# the HLS video is served as static files at runtime.
