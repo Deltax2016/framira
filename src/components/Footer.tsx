@@ -44,7 +44,7 @@ export default function Footer() {
           </p>
           <form onSubmit={submit} className="flex max-w-lg flex-col gap-3.5">
             <div className="grid gap-3.5 sm:grid-cols-2">
-              <label className="flex flex-col gap-1.5">
+              <label className="flex min-w-0 flex-col gap-1.5">
                 <span dir={dir} className="text-sm font-semibold text-bone-2">
                   {t(footer.form.name)}
                 </span>
@@ -53,10 +53,10 @@ export default function Footer() {
                   name="name"
                   dir={dir}
                   autoComplete="name"
-                  className="h-12 rounded-2xl border border-line-dark bg-cinema-2 px-4 text-bone placeholder:text-bone-2/50 focus:border-amber"
+                  className="h-12 w-full min-w-0 rounded-2xl border border-line-dark bg-cinema-2 px-4 text-bone placeholder:text-bone-2/50 focus:border-amber"
                 />
               </label>
-              <label className="flex flex-col gap-1.5">
+              <label className="flex min-w-0 flex-col gap-1.5">
                 <span dir={dir} className="text-sm font-semibold text-bone-2">
                   {t(footer.form.contact)}
                 </span>
@@ -66,7 +66,7 @@ export default function Footer() {
                   dir="ltr"
                   autoComplete="email"
                   inputMode="email"
-                  className="h-12 rounded-2xl border border-line-dark bg-cinema-2 px-4 text-bone placeholder:text-bone-2/50 focus:border-amber"
+                  className="h-12 w-full min-w-0 rounded-2xl border border-line-dark bg-cinema-2 px-4 text-bone placeholder:text-bone-2/50 focus:border-amber"
                 />
               </label>
             </div>
@@ -78,7 +78,7 @@ export default function Footer() {
                 name="message"
                 dir={dir}
                 rows={3}
-                className="resize-none rounded-2xl border border-line-dark bg-cinema-2 px-4 py-3 text-bone placeholder:text-bone-2/50 focus:border-amber"
+                className="w-full min-w-0 resize-none rounded-2xl border border-line-dark bg-cinema-2 px-4 py-3 text-bone placeholder:text-bone-2/50 focus:border-amber"
               />
             </label>
             <div className="mt-1 flex flex-wrap items-center gap-3">
