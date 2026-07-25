@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { useLang } from "@/lib/i18n";
-import { course } from "@/lib/content";
+import { course, waLink } from "@/lib/content";
 import { useGsap, gsap } from "@/lib/gsap";
 import { SectionHead, Kicker } from "@/components/ui";
 import Icon from "@/components/Icon";
@@ -375,6 +375,20 @@ export function Faq() {
             </summary>
             <p dir={dir} className="px-6 pb-6 text-start leading-relaxed text-ink-2">
               {t(f.a)}
+              {f.waLink && (
+                <>
+                  {" "}
+                  <a
+                    href={waLink(t(course.pricing.waMsg))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-bold text-ink underline decoration-amber decoration-2 underline-offset-4 transition-colors hover:text-amber-2"
+                  >
+                    <Icon name="whatsapp" className="h-4 w-4" />
+                    {t(f.waLink)}
+                  </a>
+                </>
+              )}
             </p>
           </details>
         ))}

@@ -21,7 +21,7 @@ export function TrustMarquee() {
                 key={i}
                 className="whitespace-nowrap font-display text-xl font-bold text-ink-2/70"
               >
-                {name}
+                {t(name)}
               </span>
             ))}
           </div>

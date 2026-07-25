@@ -19,6 +19,7 @@ const paths: Record<string, React.ReactNode> = {
       <path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4" />
     </>
   ),
+  maximize: <path d="M9 3H4.5A1.5 1.5 0 0 0 3 4.5V9M15 3h4.5A1.5 1.5 0 0 1 21 4.5V9M9 21H4.5A1.5 1.5 0 0 1 3 19.5V15M15 21h4.5a1.5 1.5 0 0 0 1.5-1.5V15" />,
   smartphone: (
     <>
       <rect x="7" y="2" width="10" height="20" rx="2.5" />

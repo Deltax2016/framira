@@ -1,12 +1,14 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { useLang } from "@/lib/i18n";
 import { storiesSection, stories } from "@/lib/content";
 import { useGsap, gsap } from "@/lib/gsap";
+import { useNarrow } from "@/lib/use-narrow";
 import { SectionHead } from "@/components/ui";
 import SmartVideo from "@/components/SmartVideo";
+import Icon from "@/components/Icon";
 
 /**
  * Success stories — the deck effect: each next card slides over the
@@ -16,6 +18,7 @@ import SmartVideo from "@/components/SmartVideo";
 export default function Stories() {
   const root = useRef<HTMLElement>(null);
   const { t, dir } = useLang();
+  const narrow = useNarrow();
 
   useGsap(root, ({ el }) => {
     const cards = Array.from(el.querySelectorAll<HTMLElement>("[data-story]"));
@@ -66,7 +69,7 @@ export default function Stories() {
         <div className="mt-16 flex flex-col gap-10">
           {stories.map((s, i) => (
             <div
-              key={s.client}
+              key={s.client.en}
               data-story
               className="sticky"
               style={{ top: `calc(84px + ${i * 14}px)` }}
@@ -92,8 +95,11 @@ export default function Stories() {
                           {t(s.tag)}
                         </span>
                       </div>
-                      <h3 className="font-display text-start text-4xl font-black text-ink sm:text-5xl">
-                        {s.client}
+                      <h3
+                        dir={dir}
+                        className="font-display text-start text-4xl font-black text-ink sm:text-5xl"
+                      >
+                        {t(s.client)}
                       </h3>
                       <p
                         dir={dir}
@@ -122,23 +128,27 @@ export default function Stories() {
                   {/* media side */}
                   <div className="flex items-center justify-center gap-4 lg:justify-end">
                     {s.videos.length > 0 ? (
-                      s.videos.slice(0, 2).map((v, j) => (
-                        <SmartVideo
-                          key={v}
-                          id={v}
-                          className={`w-[46%] max-w-[210px] border-[4px] border-ink shadow-phone lg:w-[44%] ${
-                            j === 1 ? "mt-10 hidden sm:block" : ""
-                          }`}
-                          rounded="rounded-[1.4rem]"
-                        />
-                      ))
+                      narrow ? (
+                        <VideoDeck videos={s.videos.slice(0, 2)} />
+                      ) : (
+                        s.videos.slice(0, 2).map((v, j) => (
+                          <SmartVideo
+                            key={v}
+                            id={v}
+                            className={`w-[46%] max-w-[210px] border-[4px] border-ink shadow-phone lg:w-[44%] ${
+                              j === 1 ? "mt-10" : ""
+                            }`}
+                            rounded="rounded-[1.4rem]"
+                          />
+                        ))
+                      )
                     ) : (
                       <div className="relative grid aspect-square w-full max-w-[300px] place-items-center">
                         <div className="absolute inset-0 rounded-full bg-[radial-gradient(closest-side,rgba(242,169,0,0.25),transparent)]" />
                         {s.avatar && (
                           <Image
                             src={s.avatar}
-                            alt={s.client}
+                            alt={t(s.client)}
                             width={190}
                             height={190}
                             className="relative rounded-full border-4 border-ink/10 shadow-lift"
@@ -149,7 +159,7 @@ export default function Stories() {
                   </div>
                 </div>
 
-                {/* dimming overlay while covered */}
+                {/* dimming overlay while covered — kept below the deck */}
                 <div
                   data-story-shade
                   aria-hidden
@@ -161,5 +171,70 @@ export default function Stories() {
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * Narrow screens have no room for two phones side by side, so the pair
+ * becomes a deck: the second clip sits tilted behind the first, and tapping
+ * it swaps the two — the front one falls back as the other slides forward.
+ */
+function VideoDeck({ videos }: { videos: string[] }) {
+  const { t } = useLang();
+  const [front, setFront] = useState(0);
+
+  if (videos.length < 2) {
+    return (
+      <SmartVideo
+        id={videos[0]}
+        className="w-[62%] max-w-[210px] border-[4px] border-ink shadow-phone"
+        rounded="rounded-[1.4rem]"
+      />
+    );
+  }
+
+  return (
+    <div className="relative h-[340px] w-full max-w-[300px] select-none">
+      {videos.map((v, j) => {
+        const isFront = j === front;
+        return (
+          <div
+            key={v}
+            className="absolute top-0 aspect-[9/16] h-full transition-[transform,opacity] duration-[600ms] ease-[cubic-bezier(0.32,0.72,0.24,1)]"
+            style={{
+              left: "50%",
+              zIndex: isFront ? 20 : 10,
+              opacity: isFront ? 1 : 0.78,
+              // the back clip stays inside the card — the article clips overflow
+              transform: isFront
+                ? "translateX(-50%) translateY(0) scale(1) rotate(0deg)"
+                : "translateX(-22%) translateY(-4%) scale(0.82) rotate(6deg)",
+            }}
+          >
+            <SmartVideo
+              id={v}
+              aspect="9 / 16"
+              className="h-full w-full border-[4px] border-ink shadow-phone"
+              rounded="rounded-[1.4rem]"
+              showDuration={isFront}
+            />
+
+            {/* the back clip is a single tap target — its own controls stay out of reach */}
+            {!isFront && (
+              <button
+                type="button"
+                onClick={() => setFront(j)}
+                aria-label={t({ ar: "شغّل هذا المقطع", en: "Bring this clip forward" })}
+                className="absolute inset-0 z-10 grid place-items-center rounded-[1.4rem] bg-cinema/35 transition-colors hover:bg-cinema/20"
+              >
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-cream/90 text-ink shadow-lift">
+                  <Icon name="chevronRight" className="h-5 w-5" />
+                </span>
+              </button>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }

@@ -46,8 +46,14 @@ const SOURCES = {
   "hala-3": "pharmacist_Hala_3.mp4",
   "bader-1": "bader_saaj_1.mp4",
   "bader-2": "bader_saaj_2.mp4",
+  "bader-3": "bader_saif.mp4",
   "remedial-1": "remedial.mp4",
   "remedial-2": "remedial2.mp4",
+  "albadi-5": "albadi_testimonial.mp4",
+  "pure-1": "pure_cosmetic_1.mp4",
+  "pure-2": "pure_cosmetic_2.mp4",
+  "zainab-3": "zainab_story_1.mp4",
+  "zainab-4": "zainab_story_2.mp4",
 };
 
 // width, maxrate kbps, crf

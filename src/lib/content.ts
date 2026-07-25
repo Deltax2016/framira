@@ -46,13 +46,13 @@ export const hero = {
 export const trustedBy = {
   label: { ar: "موثوقون من", en: "Trusted by" } as L,
   names: [
-    "ALBADI TRADER",
-    "جولة بودكاست",
-    "MEDUP",
-    "Remedial MX",
-    "Pure Cosmetics Health",
-    "الصيدلانية زينب",
-  ],
+    { ar: "ALBADI TRADER", en: "ALBADI TRADER" },
+    { ar: "جولة بودكاست", en: "Joulah Podcast" },
+    { ar: "MEDUP", en: "MEDUP" },
+    { ar: "Remedial MX", en: "Remedial MX" },
+    { ar: "Pure Cosmetics Health", en: "Pure Cosmetics Health" },
+    { ar: "الصيدلانية زينب", en: "Pharmacist Zainab" },
+  ] as L[],
 };
 
 export const stats: { value: number; suffix: string; label: L }[] = [
@@ -177,7 +177,7 @@ export const storiesSection = {
 };
 
 export type Story = {
-  client: string;
+  client: L;
   tag: L;
   desc: L;
   metrics: { value: string; label: L }[];
@@ -187,20 +187,7 @@ export type Story = {
 
 export const stories: Story[] = [
   {
-    client: "جولة بودكاست",
-    tag: { ar: "بودكاست · +250K متابع", en: "Podcast · 250K+ followers" },
-    desc: {
-      ar: "إدارة كاملة لقناة اليوتيوب: اختيار اللحظات المهمة من الحلقات، إنتاج ريلز مؤثرة، وتطوير الهوية البصرية وأساليب السرد للمقاطع.",
-      en: "Full YouTube channel management: picking the key moments from episodes, producing high-impact reels, and evolving the visual identity and storytelling of every clip.",
-    },
-    metrics: [
-      { value: "+80K", label: { ar: "مشترك خلال التعاون", en: "Subscribers gained" } },
-      { value: "1M+", label: { ar: "مشاهدات للمقاطع القصيرة", en: "Views on short clips" } },
-    ],
-    videos: ["bader-1", "bader-2"],
-  },
-  {
-    client: "ALBADI TRADER",
+    client: { ar: "ALBADI TRADER", en: "ALBADI TRADER" },
     tag: { ar: "تعليم التداول · سلطنة عمان", en: "Trading education · Oman" },
     desc: {
       ar: "شركة مرخّصة لتعليم التداول: كتابة نصوص، إعداد محتوى، مونتاج ريلز إنستغرام وتصميم مصغرات يوتيوب — بجدول نشر منتظم.",
@@ -213,7 +200,59 @@ export const stories: Story[] = [
     videos: ["albadi-2", "albadi-3"],
   },
   {
-    client: "MEDUP",
+    client: { ar: "Remedial MX", en: "Remedial MX" },
+    tag: { ar: "أخبار المشاهير · 35K متابع", en: "Celebrity news · 35K followers" },
+    desc: {
+      ar: "سلسلة فيديوهات بصيغة مميزة تجمع المونتاج وكتابة المحتوى — أخبار النجوم وتفاصيل اللقاءات بأسلوب يليق بالمنصة.",
+      en: "A video series with a signature format combining editing and copywriting — celebrity news and interviews in the platform's own voice.",
+    },
+    metrics: [
+      { value: "35K", label: { ar: "متابع للمنصة", en: "Platform followers" } },
+      { value: "2in1", label: { ar: "مونتاج + كتابة محتوى", en: "Editing + copywriting" } },
+    ],
+    videos: ["remedial-1", "remedial-2"],
+  },
+  {
+    client: { ar: "جولة بودكاست", en: "Joulah Podcast" },
+    tag: { ar: "بودكاست · +250K متابع", en: "Podcast · 250K+ followers" },
+    desc: {
+      ar: "إدارة كاملة لقناة اليوتيوب: اختيار اللحظات المهمة من الحلقات، إنتاج ريلز مؤثرة، وتطوير الهوية البصرية وأساليب السرد للمقاطع.",
+      en: "Full YouTube channel management: picking the key moments from episodes, producing high-impact reels, and evolving the visual identity and storytelling of every clip.",
+    },
+    metrics: [
+      { value: "+80K", label: { ar: "مشترك خلال التعاون", en: "Subscribers gained" } },
+      { value: "1M+", label: { ar: "مشاهدات للمقاطع القصيرة", en: "Views on short clips" } },
+    ],
+    videos: ["bader-1", "bader-2"],
+  },
+  {
+    client: { ar: "Pure Cosmetics Health", en: "Pure Cosmetics Health" },
+    tag: { ar: "العناية بالبشرة · براند بيور", en: "Skincare · the Pure brand" },
+    desc: {
+      ar: "قدّمنا لبراند بيور خدمة مونتاج فيديوهات الريلز لإنستغرام وتصميم الصور المصغّرة — تفاصيل وإبداع في كل فيديو.",
+      en: "For the Pure brand we handled Instagram Reels editing and thumbnail design — detail and creativity in every single video.",
+    },
+    metrics: [
+      { value: "Reels", label: { ar: "مونتاج ريلز إنستغرام", en: "Instagram Reels editing" } },
+      { value: "5★", label: { ar: "تقييم العميلة", en: "Client rating" } },
+    ],
+    videos: ["pure-1", "pure-2"],
+  },
+  {
+    client: { ar: "الصيدلانية زينب", en: "Pharmacist Zainab" },
+    tag: { ar: "محتوى طبي · صيدلانية", en: "Medical content · pharmacist" },
+    desc: {
+      ar: "تصوّر وترسل، ونحن نتكفّل بالباقي: مونتاج مرتّب ومتناسق يحوّل اللقطات العادية إلى فيديو تفتخر بنشره.",
+      en: "She films and sends, we take it from there: tidy, coherent edits that turn ordinary footage into a video she's proud to post.",
+    },
+    metrics: [
+      { value: "Reels", label: { ar: "مونتاج ريلز طبية", en: "Medical reels editing" } },
+      { value: "5★", label: { ar: "تقييم العميلة", en: "Client rating" } },
+    ],
+    videos: ["zainab-3", "zainab-4"],
+  },
+  {
+    client: { ar: "MEDUP", en: "MEDUP" },
     tag: { ar: "محتوى طبي · +1M متابع", en: "Medical content · 1M+ followers" },
     desc: {
       ar: "مونتاج سريع بنصوص طبية دقيقة تتماشى مع محتوى متخصص — ضمن جدول زمني ضيق وتسليم مستمر دون تأخير.",
@@ -225,19 +264,6 @@ export const stories: Story[] = [
     ],
     videos: [],
     avatar: "/images/avatar-medup.png",
-  },
-  {
-    client: "Remedial MX",
-    tag: { ar: "أخبار المشاهير · 35K متابع", en: "Celebrity news · 35K followers" },
-    desc: {
-      ar: "سلسلة فيديوهات بصيغة مميزة تجمع المونتاج وكتابة المحتوى — أخبار النجوم وتفاصيل اللقاءات بأسلوب يليق بالمنصة.",
-      en: "A video series with a signature format combining editing and copywriting — celebrity news and interviews in the platform's own voice.",
-    },
-    metrics: [
-      { value: "35K", label: { ar: "متابع للمنصة", en: "Platform followers" } },
-      { value: "2in1", label: { ar: "مونتاج + كتابة محتوى", en: "Editing + copywriting" } },
-    ],
-    videos: ["remedial-1", "remedial-2"],
   },
 ];
 
@@ -264,14 +290,14 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
-    name: { ar: "بدر الساج", en: "Bader Al-Saaj" },
+    name: { ar: "بدر سيف", en: "Bader Seif" },
     role: { ar: "جولة بودكاست", en: "Joulah Podcast" },
     quote: {
       ar: "اختيارهم للحظات من الحلقات كان ذهبيًا — المقاطع القصيرة جابت ملايين المشاهدات، وقناة اليوتيوب كبرت 80 ألف مشترك خلال تعاوننا.",
       en: "Their eye for the right moments was gold — the short clips pulled millions of views, and the YouTube channel grew by 80K subscribers during our collaboration.",
     },
     avatar: "/images/avatar-bader.png",
-    video: "bader-1",
+    video: "bader-3",
   },
   {
     name: { ar: "محمد البادي", en: "Mohammed Al-Badi" },
@@ -281,24 +307,27 @@ export const testimonials: Testimonial[] = [
       en: "A team that gets the rhythm of finance content: precise scripts and edits that land the idea in seconds. Our content became faster, cleaner and more consistent.",
     },
     avatar: "/images/avatar-albadi.png",
-    video: "albadi-2",
+    video: "albadi-5",
   },
   {
     name: { ar: "الصيدلانية زينب", en: "Pharmacist Zainab" },
     role: { ar: "صانعة محتوى طبي", en: "Medical content creator" },
     quote: {
-      ar: "أنا أصوّر وأرسل، وفراميرا تتكفّل بالباقي — مونتاج مرتّب، التزام بالوقت، وتعديلات بدون أي تعقيد.",
-      en: "I film and send, and Framira handles the rest — tidy edits, on-time delivery, and revisions with zero friction.",
+      ar: "كنت مصوّرة فيديو وتوقعت يطلع عادي، حتى فقدت الحماس أنشره. لكن بعد المونتاج انصدمت من النتيجة! الفيديو صار جميل ومتناسق بطريقة ما كنت متخيلها. فعلاً المونتاج صنع فرق كبير وشجعني أشاركه بكل ثقة.",
+      en: "I had filmed a video and expected it to come out ordinary — I'd even lost the excitement to post it. But after the edit, the result stunned me! The video turned out beautiful and coherent in a way I hadn't imagined. The editing truly made a huge difference and gave me the confidence to share it.",
     },
     avatar: "/images/avatar-zainab.png",
     video: "zainab-1",
   },
   {
     name: { ar: "الصيدلانية حلا", en: "Pharmacist Hala" },
-    role: { ar: "محتوى العناية بالبشرة", en: "Skincare content" },
+    role: {
+      ar: "صاحبة براند Pure — العناية بالبشرة",
+      en: "Owner of the Pure brand — skincare",
+    },
     quote: {
-      ar: "الريلز صارت أجمل وأسرع، والمصغرات رفعت النقرات. تواصل مباشر وسريع طوال فترة الشغل.",
-      en: "The reels got prettier and faster, and the thumbnails lifted clicks. Direct, quick communication the whole way through.",
+      ar: "تجربتي كانت أكثر من رائعة! جودة المونتاج فاقت توقعاتي تمامًا. التفاصيل والإبداع في كل فيديو واضحين جدًا. التعامل احترافي وسلس. صرت أوصي بالعمل معك لكل أصدقائي وأقاربي لأن فعلاً تستحقين الثقة.",
+      en: "My experience was more than wonderful! The editing quality completely exceeded my expectations. The detail and the creativity in every video are so clear. Working together is professional and smooth. I now recommend you to all my friends and family — you genuinely deserve the trust.",
     },
     avatar: "/images/avatar-hala.png",
     video: "hala-1",
@@ -827,11 +856,12 @@ export const course = {
       {
         q: { ar: "كيف أسجّل؟", en: "How do I enroll?" },
         a: {
-          ar: "اضغط زر التسجيل وادفع بالبطاقة، أو راسلنا واتساب ونجهّز لك الوصول مباشرة.",
-          en: "Hit the enroll button and pay by card, or message us on WhatsApp and we'll set up your access right away.",
+          ar: "راسلنا عبر واتساب ونجهّز لك الوصول للدورة مباشرة.",
+          en: "Message us on WhatsApp and we'll set up your course access right away.",
         },
+        waLink: { ar: "اضغط هنا", en: "Click here" },
       },
-    ] as { q: L; a: L }[],
+    ] as { q: L; a: L; waLink?: L }[],
   },
   finalCta: {
     title: { ar: "خلّ هاتفك يشتغل لك", en: "Put your phone to work" } as L,

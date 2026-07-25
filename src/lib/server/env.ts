@@ -1,4 +1,5 @@
 import "server-only";
+import { EMAIL } from "@/lib/content";
 
 export function paymentsEnabled(): boolean {
   return Boolean(
@@ -27,7 +28,8 @@ export function resendConfig() {
   return {
     apiKey: process.env.RESEND_API_KEY ?? "",
     from: process.env.RESEND_FROM ?? "FRAMIRA <onboarding@resend.dev>",
-    notifyTo: process.env.NOTIFY_EMAIL ?? "",
+    // Requests always land in the Framira inbox — not overridable by env.
+    notifyTo: EMAIL,
   };
 }
 

@@ -11,6 +11,7 @@ import {
 import Image from "next/image";
 import { useLang } from "@/lib/i18n";
 import { testimonialsSection, testimonials } from "@/lib/content";
+import { useNarrow } from "@/lib/use-narrow";
 import { SectionHead } from "@/components/ui";
 import SmartVideo from "@/components/SmartVideo";
 import Icon from "@/components/Icon";
@@ -24,19 +25,11 @@ export default function Testimonials() {
   const { t, dir } = useLang();
   const [active, setActive] = useState(1);
   const [interacted, setInteracted] = useState(false);
-  const [narrow, setNarrow] = useState(false);
   const [drag, setDrag] = useState(0);
+  const narrow = useNarrow();
   const hovering = useRef(false);
   const dragStart = useRef<number | null>(null);
   const moved = useRef(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 640px)");
-    const apply = () => setNarrow(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
 
   const count = testimonials.length;
   const go = useCallback(
@@ -213,9 +206,16 @@ function TCard({
   onEngage: () => void;
 }) {
   const { t, dir } = useLang();
+  const [zoom, setZoom] = useState(false);
+
+  /* a card pushed back in the deck always returns to the small player */
+  useEffect(() => {
+    if (!active) setZoom(false);
+  }, [active]);
+
   return (
     <article
-      className={`flex h-[440px] flex-col gap-5 rounded-frame border border-line bg-paper p-7 shadow-lift transition-shadow sm:h-[450px] sm:p-8 ${
+      className={`relative flex h-[440px] flex-col gap-5 rounded-frame border border-line bg-paper p-7 shadow-lift transition-shadow sm:h-[450px] sm:p-8 ${
         active ? "" : "shadow-soft"
       }`}
       onClick={active ? onEngage : undefined}
@@ -248,16 +248,62 @@ function TCard({
         >
           {t(item.quote)}
         </p>
-        {item.video && (
-          <div className="w-32 shrink-0 self-end sm:w-36">
-            <SmartVideo
-              id={item.video}
-              rounded="rounded-2xl"
-              className="border-[3px] border-ink shadow-phone"
-            />
-          </div>
-        )}
+        {/* keeps the quote wrapping around the corner the player floats in */}
+        {item.video && <div aria-hidden className="w-32 shrink-0 sm:w-36" />}
       </div>
+
+      {/*
+        The player lives outside the flow so it can grow from its corner to
+        the full card: both states pin bottom/end and animate width/height,
+        which a flow→absolute switch could never transition.
+      */}
+      {item.video && (
+        <div
+          className={`absolute z-20 grid place-items-center overflow-hidden rounded-2xl bg-cinema transition-all duration-[550ms] ease-[cubic-bezier(0.32,0.72,0.24,1)] ${
+            zoom
+              ? "bottom-4 end-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)]"
+              : "bottom-7 end-7 h-[227px] w-32 sm:bottom-8 sm:end-8 sm:h-[256px] sm:w-36"
+          }`}
+          /* on a back card the click must still bring the card forward */
+          onClick={active ? (e) => e.stopPropagation() : undefined}
+        >
+          <SmartVideo
+            id={item.video}
+            aspect="9 / 16"
+            rounded="rounded-xl"
+            showDuration={zoom}
+            className="h-full w-auto max-w-full border-[3px] border-ink shadow-phone"
+          />
+
+          {/* collapsed: the whole thumb is one big "open" target */}
+          {!zoom && active && (
+            <button
+              type="button"
+              onClick={() => {
+                onEngage();
+                setZoom(true);
+              }}
+              aria-label={t({ ar: "تكبير الفيديو", en: "Expand video" })}
+              className="group/zoom absolute inset-0 z-10 grid place-items-center bg-cinema/25 transition-colors hover:bg-cinema/10"
+            >
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-cream/95 text-ink shadow-lift transition-transform duration-200 group-hover/zoom:scale-110">
+                <Icon name="maximize" className="h-5 w-5" />
+              </span>
+            </button>
+          )}
+
+          {zoom && (
+            <button
+              type="button"
+              onClick={() => setZoom(false)}
+              aria-label={t({ ar: "إغلاق", en: "Close" })}
+              className="absolute end-3 top-3 z-20 grid h-10 w-10 place-items-center rounded-full bg-cream/95 text-ink shadow-lift backdrop-blur transition-transform duration-200 hover:scale-110"
+            >
+              <Icon name="x" className="h-5 w-5" />
+            </button>
+          )}
+        </div>
+      )}
     </article>
   );
 }
