@@ -4,6 +4,7 @@ export const WHATSAPP = "https://api.whatsapp.com/send?phone=96893838507";
 export const INSTAGRAM =
   "https://www.instagram.com/framira._?igsh=MWZkc2Z3MnYxZG14aQ==";
 export const TIKTOK = "https://www.tiktok.com/@framira._?_r=1&_t=ZS-97QNojUMQTM";
+export const YOUTUBE = "https://www.youtube.com/@fatimaali_framira";
 export const EMAIL = "framira.org@gmail.com";
 
 export const waLink = (msg: string) =>
@@ -19,6 +20,8 @@ export const nav = {
   testimonials: { ar: "آراء العملاء", en: "Testimonials" } as L,
   pricing: { ar: "الأسعار", en: "Pricing" } as L,
   course: { ar: "دورة المونتاج", en: "Editing course" } as L,
+  /** the header is tight on phones */
+  courseShort: { ar: "الدورة", en: "Course" } as L,
   home: { ar: "الرئيسية", en: "Home" } as L,
 };
 

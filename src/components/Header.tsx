@@ -24,7 +24,7 @@ export function LangToggle({ dark = false }: { dark?: boolean }) {
           type="button"
           onClick={() => setLang(l)}
           aria-pressed={lang === l}
-          className={`rounded-full px-3.5 py-2.5 transition-colors sm:px-3 sm:py-1.5 ${
+          className={`rounded-full px-2.5 py-2.5 transition-colors sm:px-3 sm:py-1.5 ${
             lang === l
               ? "bg-ink text-bone"
               : dark
@@ -77,7 +77,7 @@ export default function Header() {
           : "border-b border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-2 px-5 sm:gap-4 sm:px-8">
         <Link
           href="/"
           className="flex shrink-0 items-center"
@@ -116,16 +116,19 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <LangToggle />
           <Link
             href="/course"
-            className={`hidden items-center gap-2 rounded-full px-5 py-2.5 text-[0.95rem] font-bold shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift sm:inline-flex ${
+            className={`inline-flex shrink-0 items-center gap-2 rounded-full px-3.5 py-2.5 text-sm font-bold shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift sm:px-5 sm:text-[0.95rem] ${
               onCourse ? "bg-ink text-bone" : "bg-amber text-ink hover:bg-amber-2"
             }`}
           >
-            <Icon name="play" className="h-4 w-4" />
-            {t(nav.course)}
+            <Icon name="play" className="h-4 w-4 shrink-0" />
+            {/* the full label doesn't fit next to the language toggle on
+                phones, and on the narrowest ones only the icon does */}
+            <span className="max-[359px]:hidden sm:hidden">{t(nav.courseShort)}</span>
+            <span className="max-sm:hidden">{t(nav.course)}</span>
           </Link>
           <button
             type="button"

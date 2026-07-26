@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { useLang } from "@/lib/i18n";
-import { footer, hero, waLink, INSTAGRAM, TIKTOK, EMAIL } from "@/lib/content";
+import { footer, hero, waLink, INSTAGRAM, TIKTOK, YOUTUBE, EMAIL } from "@/lib/content";
 import Icon from "./Icon";
 
 export default function Footer() {
@@ -155,6 +155,15 @@ export default function Footer() {
                 <Icon name="tiktok" className="h-5 w-5" />
               </a>
               <a
+                href={YOUTUBE}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                className="grid h-11 w-11 place-items-center rounded-full border border-line-dark text-bone-2 transition-colors hover:border-amber hover:text-amber"
+              >
+                <Icon name="youtube" className="h-5 w-5" />
+              </a>
+              <a
                 href={waLink(t(hero.waMsg))}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -163,9 +172,6 @@ export default function Footer() {
               >
                 <Icon name="whatsapp" className="h-5 w-5" />
               </a>
-              <span className="kicker text-bone-2/70" dir="ltr">
-                @framira._
-              </span>
             </div>
             <a
               href={`mailto:${EMAIL}`}
