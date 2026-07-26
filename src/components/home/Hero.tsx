@@ -129,7 +129,12 @@ export default function Hero() {
           </p>
 
           <div data-hero-fade className="mt-2 flex flex-wrap items-center gap-3.5">
-            <Btn href={waLink(t(hero.waMsg))} size="lg">
+            {/* phones lead with the course, wider screens with the studio */}
+            <Btn href="/course" size="lg" className="sm:hidden">
+              <Icon name="play" className="h-5 w-5" />
+              {t(hero.ctaCourse)}
+            </Btn>
+            <Btn href={waLink(t(hero.waMsg))} size="lg" className="max-sm:hidden">
               <Icon name="whatsapp" className="h-5 w-5" />
               {t(hero.ctaOrder)}
             </Btn>

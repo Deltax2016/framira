@@ -21,6 +21,9 @@ export default function Stories() {
   const narrow = useNarrow();
 
   useGsap(root, ({ el }) => {
+    // phones can't hold a card in a sticky stack — it would be taller than
+    // the viewport and its bottom unreachable, so the deck is desktop-only
+    if (narrow) return;
     const cards = Array.from(el.querySelectorAll<HTMLElement>("[data-story]"));
     cards.forEach((card, i) => {
       const next = cards[i + 1];
@@ -49,7 +52,7 @@ export default function Stories() {
         },
       });
     });
-  });
+  }, [narrow]);
 
   return (
     <section
@@ -71,7 +74,7 @@ export default function Stories() {
             <div
               key={s.client.en}
               data-story
-              className="sticky"
+              className="sm:sticky"
               style={{ top: `calc(84px + ${i * 14}px)` }}
             >
               <article

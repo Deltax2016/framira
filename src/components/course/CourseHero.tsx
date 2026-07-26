@@ -21,24 +21,14 @@ export default function CourseHero() {
     );
     gsap.fromTo(
       el.querySelectorAll("[data-shot]"),
-      { y: 80, opacity: 0, rotate: (i: number) => [10, -7][i] ?? 0 },
-      {
-        y: 0,
-        opacity: 1,
-        rotate: (i: number) => [4, -4][i] ?? 0,
-        duration: 1,
-        stagger: 0.14,
-        ease: "power3.out",
-        delay: 0.3,
-      }
+      { y: 80, opacity: 0, scale: 0.94 },
+      { y: 0, opacity: 1, scale: 1, duration: 1, ease: "power3.out", delay: 0.3 }
     );
     // scroll drift
-    el.querySelectorAll<HTMLElement>("[data-shot]").forEach((s, i) => {
-      gsap.to(s, {
-        yPercent: i === 0 ? -10 : -18,
-        ease: "none",
-        scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.6 },
-      });
+    gsap.to(el.querySelectorAll<HTMLElement>("[data-shot]"), {
+      yPercent: -12,
+      ease: "none",
+      scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.6 },
     });
   });
 
@@ -103,11 +93,16 @@ export default function CourseHero() {
           </p>
         </div>
 
-        {/* two tilted phones */}
-        <div className="relative mx-auto flex w-full max-w-[440px] items-end justify-center">
-          <div data-shot className="relative z-10 w-[58%] rotate-[4deg]">
+        {/* one upright phone — plays with sound, streamed in segments */}
+        <div className="relative mx-auto flex w-full max-w-[440px] justify-center">
+          <div data-shot className="relative w-[70%] max-w-[300px]">
             <div className="overflow-hidden rounded-[1.9rem] border-[5px] border-ink shadow-phone">
-              <SmartVideo id="course-2" mode="ambient" rounded="rounded-[1.55rem]" showDuration={false} />
+              <SmartVideo
+                id="course-intro"
+                mode="click"
+                rounded="rounded-[1.55rem]"
+                label={t({ ar: "من الدورة", en: "From the course" })}
+              />
             </div>
             <span
               aria-hidden
@@ -115,11 +110,6 @@ export default function CourseHero() {
             >
               CapCut
             </span>
-          </div>
-          <div data-shot className="relative -ms-10 mb-10 w-[46%] -rotate-[4deg]">
-            <div className="overflow-hidden rounded-[1.7rem] border-[5px] border-ink shadow-phone">
-              <SmartVideo id="course-5" mode="ambient" rounded="rounded-[1.35rem]" showDuration={false} />
-            </div>
             <span
               aria-hidden
               className="kicker absolute -right-3 -top-3 rounded-full bg-amber px-3 py-1.5 text-ink shadow-lift"

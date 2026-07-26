@@ -34,6 +34,8 @@ const SOURCES = {
   "course-3": "framira_course_3.mp4",
   "course-4": "framira_course_4.mp4",
   "course-5": "framira_course_5.mp4",
+  // course page hero — plays with sound, so it gets the top rung too
+  "course-intro": "course_intro.mp4",
   // client work (testimonials / success stories)
   "albadi-1": "mohammad_albadi.mp4",
   "albadi-2": "mohammad_albadi_1.mp4",
@@ -58,8 +60,9 @@ const SOURCES = {
 
 // width, maxrate kbps, crf
 const LADDER = [
-  { name: "v0", width: 720, maxrate: 1500, crf: 22 },
-  { name: "v1", width: 480, maxrate: 700, crf: 24 },
+  { name: "v0", width: 1080, maxrate: 3200, crf: 23 },
+  { name: "v1", width: 720, maxrate: 1500, crf: 22 },
+  { name: "v2", width: 480, maxrate: 700, crf: 24 },
 ];
 
 const args = process.argv.slice(2);

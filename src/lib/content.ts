@@ -35,6 +35,8 @@ export const hero = {
     en: "We turn your raw footage into professional videos that grow your channels — smart cuts, deliberate pacing, and fast delivery with zero hassle.",
   } as L,
   ctaOrder: { ar: "اطلب خدمتك عبر واتساب", en: "Order via WhatsApp" } as L,
+  /** replaces the WhatsApp CTA on phones */
+  ctaCourse: { ar: "اكتشف دورة المونتاج", en: "Explore the editing course" } as L,
   ctaWork: { ar: "شاهد قصص النجاح", en: "See success stories" } as L,
   note: { ar: "المسودة الأولى خلال 48 ساعة", en: "First draft within 48 hours" } as L,
   waMsg: {

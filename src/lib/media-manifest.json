@@ -214,5 +214,13 @@
     "duration": 49,
     "width": 476,
     "height": 846
+  },
+  "course-intro": {
+    "src": "/media/course-intro/master.m3u8",
+    "poster": "/media/course-intro/poster.jpg",
+    "blur": "data:image/jpeg;base64,/9j//gAQTGF2YzYyLjI4LjEwMAD/2wBDAAgMDA4MDhAQEBAQEBMSExQUFBMTExMUFBQVFRUZGRkVFRUUFBUVGBgZGRscGxoaGRocHB4eHiQkIiIqKiszMz7/xABpAAACAwEBAAAAAAAAAAAAAAACAQUEBgADAQEBAQEAAAAAAAAAAAAAAAABAgMAEAABAwMDBAIDAQAAAAAAAAABAgADBBExEyEiElIyQaGRsVFxFBEBAQEBAAAAAAAAAAAAAAAAAAEREv/AABEIACQAFAMBIgACEQADEQD/2gAMAwEAAhEDEQA/AJWVYjkQi3kzKwmRKLZbqKWrXJ1IEdh43Sbu1DEpA66hcNxje35eMkXXab7TciCg4IP8b4/tgxCzVikp2Uft5aSCWqKVSzKF/QLpVWtIjgd3F0v+tKuZNmauRtqeEQI6dRZ3u7XHvU8YqSqJO/yw1Kru+SzWnKWbOWvbZyxLxOWLI5Yvlv/Z",
+    "duration": 57,
+    "width": 2160,
+    "height": 3840
   }
 }
