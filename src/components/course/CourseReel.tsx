@@ -44,13 +44,20 @@ export default function CourseReel() {
 
   const cardW = narrow ? 240 : 290;
 
+  /** how far the deck travels between two cards, in px */
+  const travel = Math.max(120, (cardW * (narrow ? 84 : 72)) / 100);
+
   const onPointerDown = (e: PointerEvent) => {
     dragFrom.current = e.clientX;
     moved.current = false;
   };
   const onPointerMove = (e: PointerEvent) => {
     if (dragFrom.current === null) return;
-    const dx = e.clientX - dragFrom.current;
+    let dx = e.clientX - dragFrom.current;
+    // resist pulling past the first / last card instead of baring the deck
+    if ((active === 0 && dx > 0) || (active === videos.length - 1 && dx < 0)) {
+      dx *= 0.35;
+    }
     if (Math.abs(dx) > 8) moved.current = true;
     setDrag(dx);
   };
@@ -59,7 +66,7 @@ export default function CourseReel() {
     const dx = e.clientX - dragFrom.current;
     dragFrom.current = null;
     setDrag(0);
-    if (Math.abs(dx) > 55) go(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > travel * 0.3) go(dx < 0 ? 1 : -1);
   };
   /** a real drag must not trigger play / card select on release */
   const suppressClickAfterDrag = (e: MouseEvent) => {
@@ -100,8 +107,8 @@ export default function CourseReel() {
         aria-roledescription="carousel"
       >
         {videos.map((id, i) => {
-          // fractional offset: cards track the finger while dragging
-          const o = i - active - drag / (cardW * 1.15);
+          // fractional offset: cards follow the finger 1:1 while dragging
+          const o = i - active + drag / travel;
           const abs = Math.abs(o);
           const hidden = abs > 2.3;
           const shift = narrow ? 84 : 72;

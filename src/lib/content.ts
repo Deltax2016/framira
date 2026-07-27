@@ -308,8 +308,8 @@ export const testimonials: Testimonial[] = [
     name: { ar: "محمد البادي", en: "Mohammed Al-Badi" },
     role: { ar: "ALBADI TRADER — المؤسس", en: "ALBADI TRADER — Founder" },
     quote: {
-      ar: "فريق يفهم إيقاع المحتوى المالي: نصوص دقيقة ومونتاج يوصل الفكرة بثوانٍ. صار محتوانا أسرع وأنظف وأكثر ثباتًا.",
-      en: "A team that gets the rhythm of finance content: precise scripts and edits that land the idea in seconds. Our content became faster, cleaner and more consistent.",
+      ar: "تفهم إيقاع المحتوى المالي: نصوص دقيقة ومونتاج يوصل الفكرة بثوانٍ. صار محتوانا أسرع وأنظف وأكثر ثباتًا.",
+      en: "She gets the rhythm of finance content: precise scripts and edits that land the idea in seconds. Our content became faster, cleaner and more consistent.",
     },
     avatar: "/images/avatar-albadi.png",
     video: "albadi-5",
@@ -319,20 +319,17 @@ export const testimonials: Testimonial[] = [
     role: { ar: "صانعة محتوى طبي", en: "Medical content creator" },
     quote: {
       ar: "كنت مصوّرة فيديو وتوقعت يطلع عادي، حتى فقدت الحماس أنشره. لكن بعد المونتاج انصدمت من النتيجة! الفيديو صار جميل ومتناسق بطريقة ما كنت متخيلها. فعلاً المونتاج صنع فرق كبير وشجعني أشاركه بكل ثقة.",
-      en: "I had filmed a video and expected it to come out ordinary — I'd even lost the excitement to post it. But after the edit, the result stunned me! The video turned out beautiful and coherent in a way I hadn't imagined. The editing truly made a huge difference and gave me the confidence to share it.",
+      en: "I filmed a video expecting it to look ordinary — I'd even lost the urge to post it. After the edit I was stunned: beautiful and coherent, nothing like I'd imagined. It gave me the confidence to share it.",
     },
     avatar: "/images/avatar-zainab.png",
     video: "zainab-1",
   },
   {
     name: { ar: "الصيدلانية حلا", en: "Pharmacist Hala" },
-    role: {
-      ar: "صاحبة براند Pure — العناية بالبشرة",
-      en: "Owner of the Pure brand — skincare",
-    },
+    role: { ar: "صاحبة براند Pure", en: "Owner of the Pure brand" },
     quote: {
       ar: "تجربتي كانت أكثر من رائعة! جودة المونتاج فاقت توقعاتي تمامًا. التفاصيل والإبداع في كل فيديو واضحين جدًا. التعامل احترافي وسلس. صرت أوصي بالعمل معك لكل أصدقائي وأقاربي لأن فعلاً تستحقين الثقة.",
-      en: "My experience was more than wonderful! The editing quality completely exceeded my expectations. The detail and the creativity in every video are so clear. Working together is professional and smooth. I now recommend you to all my friends and family — you genuinely deserve the trust.",
+      en: "More than wonderful! The editing quality far exceeded my expectations — the detail and creativity show in every video. Professional and smooth to work with. I recommend you to everyone I know.",
     },
     avatar: "/images/avatar-hala.png",
     video: "hala-1",
@@ -656,6 +653,26 @@ export const course = {
         points: [
           { ar: "كيف تفكر كصانع محتوى ويخدم المونتاج الفكرة", en: "Thinking like a creator — editing that serves the idea" },
           { ar: "فهم الجمهور والحفاظ على انتباه المشاهد", en: "Reading your audience and holding attention" },
+          {
+            ar: "منهجية متكاملة لفهم كيفية صناعة المحتوى من الفكرة للتنفيذ",
+            en: "A complete method for content creation, from idea to execution",
+          },
+          {
+            ar: "مفاتيح المحتوى الفايرال وكيف تستفيد منها لينتشر محتواك",
+            en: "The keys to viral content and how to use them to spread your work",
+          },
+          {
+            ar: "شرح مراحل صناعة المحتوى بالتفصيل",
+            en: "Every stage of content production, explained in detail",
+          },
+          {
+            ar: "قواعد كتابة السكريبت والتصوير",
+            en: "The rules of script writing and filming",
+          },
+          {
+            ar: "قاعدتان سرّيتان في المونتاج لرفع قيمة الفيديو وتسهيل عملية الإنتاج",
+            en: "Two secret editing rules that raise a video's value and simplify production",
+          },
         ],
       },
       {

@@ -30,8 +30,14 @@ export default function Testimonials() {
   const hovering = useRef(false);
   const dragStart = useRef<number | null>(null);
   const moved = useRef(false);
+  const deck = useRef<HTMLDivElement>(null);
+  /** px between two cards, measured when a drag starts */
+  const travel = useRef(320);
+  /** autoplay direction */
+  const step = useRef(1);
 
   const count = testimonials.length;
+  const shift = narrow ? 76 : 58;
   const go = useCallback(
     (delta: number) => {
       setActive((a) => Math.min(count - 1, Math.max(0, a + delta)));
@@ -39,23 +45,39 @@ export default function Testimonials() {
     [count]
   );
 
-  /* gentle autoplay until first interaction */
+  /* gentle autoplay until first interaction — bounces at the ends rather
+     than wrapping, which would fling the deck across every card at once */
   useEffect(() => {
     if (interacted) return;
     const idInt = window.setInterval(() => {
       if (hovering.current || document.hidden) return;
-      setActive((a) => (a + 1) % count);
+      setActive((a) => {
+        if (a + step.current > count - 1 || a + step.current < 0) {
+          step.current *= -1;
+        }
+        return a + step.current;
+      });
     }, 6000);
     return () => window.clearInterval(idInt);
   }, [interacted, count]);
 
+  /** how far the deck travels between two cards, in px */
+  const slotTravel = () => {
+    const card = deck.current?.firstElementChild;
+    const w = card?.getBoundingClientRect().width ?? 480;
+    return Math.max(120, (w * shift) / 100);
+  };
+
   const onPointerDown = (e: PointerEvent) => {
     dragStart.current = e.clientX;
+    travel.current = slotTravel();
     moved.current = false;
   };
   const onPointerMove = (e: PointerEvent) => {
     if (dragStart.current === null) return;
-    const dx = e.clientX - dragStart.current;
+    let dx = e.clientX - dragStart.current;
+    // resist pulling past the first / last card instead of baring the deck
+    if ((active === 0 && dx > 0) || (active === count - 1 && dx < 0)) dx *= 0.35;
     if (Math.abs(dx) > 8) moved.current = true;
     setDrag(dx);
   };
@@ -64,7 +86,7 @@ export default function Testimonials() {
     const dx = e.clientX - dragStart.current;
     dragStart.current = null;
     setDrag(0);
-    if (Math.abs(dx) > 55) {
+    if (Math.abs(dx) > travel.current * 0.3) {
       setInteracted(true);
       go(dx < 0 ? 1 : -1);
     }
@@ -93,6 +115,7 @@ export default function Testimonials() {
       </div>
 
       <div
+        ref={deck}
         className="relative mt-14 h-[460px] cursor-grab select-none active:cursor-grabbing sm:h-[480px]"
         style={{ perspective: "1500px", touchAction: "pan-y" }}
         onMouseEnter={() => (hovering.current = true)}
@@ -112,11 +135,10 @@ export default function Testimonials() {
         aria-roledescription="carousel"
       >
         {testimonials.map((item, i) => {
-          // fractional offset: the deck tracks the finger while dragging
-          const o = i - active - drag / 480;
+          // fractional offset: the deck follows the finger 1:1 while dragging
+          const o = i - active + drag / travel.current;
           const abs = Math.abs(o);
           const hidden = abs > (narrow ? 1.3 : 2.3);
-          const shift = narrow ? 76 : 58;
           const fade = narrow ? 0.38 : 0.16;
           const dragging = dragStart.current !== null && drag !== 0;
           return (
@@ -215,41 +237,43 @@ function TCard({
 
   return (
     <article
-      className={`relative flex h-[440px] flex-col gap-5 rounded-frame border border-line bg-paper p-7 shadow-lift transition-shadow sm:h-[450px] sm:p-8 ${
+      className={`relative flex h-[440px] flex-col gap-4 rounded-frame border border-line bg-paper p-5 shadow-lift transition-shadow sm:h-[450px] sm:gap-5 sm:p-8 ${
         active ? "" : "shadow-soft"
       }`}
       onClick={active ? onEngage : undefined}
     >
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3 sm:gap-4">
         <Image
           src={item.avatar}
           alt={t(item.name)}
           width={56}
           height={56}
-          className="h-14 w-14 rounded-full border border-line object-cover"
+          className="h-12 w-12 rounded-full border border-line object-cover sm:h-14 sm:w-14"
         />
         <div className="flex min-w-0 flex-col">
-          <span dir={dir} className="truncate font-display text-xl font-extrabold text-ink">
+          {/* a client's name must never be cut — it wraps instead */}
+          <span dir={dir} className="line-clamp-2 font-display text-lg font-extrabold text-ink sm:text-xl">
             {t(item.name)}
           </span>
-          <span dir={dir} className="truncate text-sm font-medium text-ink-3">
+          {/* wraps rather than truncating — some roles carry a follower count */}
+          <span dir={dir} className="line-clamp-2 text-sm font-medium text-ink-3">
             {t(item.role)}
           </span>
         </div>
-        <span aria-hidden className="ms-auto font-display text-6xl font-black leading-none text-amber">
+        <span aria-hidden className="ms-auto font-display text-5xl font-black leading-none text-amber sm:text-6xl">
           &rdquo;
         </span>
       </div>
 
-      <div className="flex min-h-0 flex-1 gap-5">
+      <div className="flex min-h-0 flex-1 gap-3.5 sm:gap-5">
         <p
           dir={dir}
-          className="flex-1 self-start text-start text-[1.02rem] leading-relaxed text-ink-2"
+          className="flex-1 self-start text-start text-[0.94rem] leading-[1.5] text-ink-2 sm:text-[1.02rem] sm:leading-relaxed"
         >
           {t(item.quote)}
         </p>
         {/* keeps the quote wrapping around the corner the player floats in */}
-        {item.video && <div aria-hidden className="w-32 shrink-0 sm:w-36" />}
+        {item.video && <div aria-hidden className="w-24 shrink-0 sm:w-28" />}
       </div>
 
       {/*
@@ -262,7 +286,7 @@ function TCard({
           className={`absolute z-20 grid place-items-center overflow-hidden rounded-2xl bg-cinema transition-all duration-[550ms] ease-[cubic-bezier(0.32,0.72,0.24,1)] ${
             zoom
               ? "bottom-4 end-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)]"
-              : "bottom-7 end-7 h-[227px] w-32 sm:bottom-8 sm:end-8 sm:h-[256px] sm:w-36"
+              : "bottom-5 end-5 h-[171px] w-24 sm:bottom-8 sm:end-8 sm:h-[199px] sm:w-28"
           }`}
           /* on a back card the click must still bring the card forward */
           onClick={active ? (e) => e.stopPropagation() : undefined}
