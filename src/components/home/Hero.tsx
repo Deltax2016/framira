@@ -128,7 +128,7 @@ export default function Hero() {
             {t(hero.sub)}
           </p>
 
-          <div data-hero-fade className="mt-2 flex flex-wrap items-center gap-3.5">
+          <div data-hero-fade data-track="hero" className="mt-2 flex flex-wrap items-center gap-3.5">
             {/* phones lead with the course, wider screens with the studio */}
             <Btn href="/course" size="lg" className="sm:hidden">
               <Icon name="play" className="h-5 w-5" />

@@ -3,7 +3,16 @@
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { useLang } from "@/lib/i18n";
-import { footer, hero, waLink, INSTAGRAM, TIKTOK, YOUTUBE, EMAIL } from "@/lib/content";
+import {
+  footer,
+  hero,
+  waLink,
+  INSTAGRAM,
+  TIKTOK,
+  YOUTUBE,
+  EMAIL,
+  MADA_TECH,
+} from "@/lib/content";
 import Icon from "./Icon";
 
 export default function Footer() {
@@ -188,6 +197,18 @@ export default function Footer() {
             </p>
             <p className="kicker text-bone-2/60">
               © {new Date().getFullYear()} FRAMIRA — {t(footer.rights)}
+            </p>
+            <p dir={dir} className="kicker flex flex-wrap items-center gap-1.5 text-bone-2/60">
+              {t(footer.builtBy)}
+              <a
+                href={MADA_TECH}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-bone-2 transition-colors hover:text-amber"
+                dir="ltr"
+              >
+                MADA-TECH
+              </a>
             </p>
           </div>
         </div>

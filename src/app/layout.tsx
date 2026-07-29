@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Zain, IBM_Plex_Sans_Arabic, IBM_Plex_Mono } from "next/font/google";
 import { LangProvider } from "@/lib/i18n";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
 
 const zain = Zain({
@@ -50,7 +51,10 @@ export default function RootLayout({
       className={`${zain.variable} ${plex.variable} ${plexMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <LangProvider>{children}</LangProvider>
+        <LangProvider>
+          {children}
+          <Analytics />
+        </LangProvider>
       </body>
     </html>
   );

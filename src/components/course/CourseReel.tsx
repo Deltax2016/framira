@@ -2,13 +2,13 @@
 
 import {
   useCallback,
-  useEffect,
   useRef,
   useState,
   type PointerEvent,
   type MouseEvent,
 } from "react";
 import { useLang } from "@/lib/i18n";
+import { useNarrow } from "@/lib/use-narrow";
 import { course } from "@/lib/content";
 import { SectionHead } from "@/components/ui";
 import SmartVideo from "@/components/SmartVideo";
@@ -23,18 +23,13 @@ export default function CourseReel() {
   const { t } = useLang();
   const videos = course.reel.videos;
   const [active, setActive] = useState(Math.floor(videos.length / 2));
-  const [narrow, setNarrow] = useState(false);
+  const narrow = useNarrow();
   const [drag, setDrag] = useState(0);
   const dragFrom = useRef<number | null>(null);
   const moved = useRef(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 640px)");
-    const apply = () => setNarrow(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
+  const deck = useRef<HTMLDivElement>(null);
+  /** px between two cards, measured when a drag starts */
+  const travel = useRef(210);
 
   const go = useCallback(
     (d: number) =>
@@ -42,13 +37,18 @@ export default function CourseReel() {
     [videos.length]
   );
 
-  const cardW = narrow ? 240 : 290;
+  const shift = narrow ? 84 : 72;
 
-  /** how far the deck travels between two cards, in px */
-  const travel = Math.max(120, (cardW * (narrow ? 84 : 72)) / 100);
+  /** how far the deck travels between two cards, in px.
+      offsetWidth, not the bounding rect — the cards carry a 3D scale. */
+  const slotTravel = () => {
+    const card = deck.current?.firstElementChild as HTMLElement | null;
+    return Math.max(120, ((card?.offsetWidth ?? 290) * shift) / 100);
+  };
 
   const onPointerDown = (e: PointerEvent) => {
     dragFrom.current = e.clientX;
+    travel.current = slotTravel();
     moved.current = false;
   };
   const onPointerMove = (e: PointerEvent) => {
@@ -66,7 +66,7 @@ export default function CourseReel() {
     const dx = e.clientX - dragFrom.current;
     dragFrom.current = null;
     setDrag(0);
-    if (Math.abs(dx) > travel * 0.3) go(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > travel.current * 0.3) go(dx < 0 ? 1 : -1);
   };
   /** a real drag must not trigger play / card select on release */
   const suppressClickAfterDrag = (e: MouseEvent) => {
@@ -90,6 +90,7 @@ export default function CourseReel() {
       </div>
 
       <div
+        ref={deck}
         className="relative mt-14 h-[500px] cursor-grab select-none active:cursor-grabbing sm:h-[560px]"
         style={{ perspective: "1600px", touchAction: "pan-y" }}
         onPointerDown={onPointerDown}
@@ -108,10 +109,9 @@ export default function CourseReel() {
       >
         {videos.map((id, i) => {
           // fractional offset: cards follow the finger 1:1 while dragging
-          const o = i - active + drag / travel;
+          const o = i - active + drag / travel.current;
           const abs = Math.abs(o);
           const hidden = abs > 2.3;
-          const shift = narrow ? 84 : 72;
           const fade = narrow ? 0.3 : 0.14;
           return (
             <div

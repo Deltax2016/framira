@@ -56,6 +56,9 @@ AGENTS.md
 # keep the env template tracked (the .env* rule above would hide it)
 !.env.example
 
+# visitor log written by src/lib/server/analytics.ts — never commit it
+/.data/
+
 # OS / editor cruft
 .DS_Store
 Thumbs.db

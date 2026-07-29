@@ -1,8 +1,7 @@
 import type { L } from "./i18n";
 
 export const WHATSAPP = "https://api.whatsapp.com/send?phone=96893838507";
-export const INSTAGRAM =
-  "https://www.instagram.com/framira._?igsh=MWZkc2Z3MnYxZG14aQ==";
+export const INSTAGRAM = "https://www.instagram.com/framira._";
 export const TIKTOK = "https://www.tiktok.com/@framira._?_r=1&_t=ZS-97QNojUMQTM";
 export const YOUTUBE = "https://www.youtube.com/@fatimaali_framira";
 export const EMAIL = "framira.org@gmail.com";
@@ -335,15 +334,6 @@ export const testimonials: Testimonial[] = [
     video: "hala-1",
   },
   {
-    name: { ar: "MEDUP", en: "MEDUP" },
-    role: { ar: "منصة محتوى طبي · +1M متابع", en: "Medical platform · 1M+ followers" },
-    quote: {
-      ar: "سرعة تسليم مع دقة في النصوص الطبية — توازن نادر. شريك يُعتمد عليه في جدول نشر يومي.",
-      en: "Fast delivery with medically precise captions — a rare balance. A partner you can rely on for a daily publishing schedule.",
-    },
-    avatar: "/images/avatar-medup.png",
-  },
-  {
     name: { ar: "Remedial MX", en: "Remedial MX" },
     role: { ar: "منصة ترفيهية", en: "Entertainment platform" },
     quote: {
@@ -352,6 +342,15 @@ export const testimonials: Testimonial[] = [
     },
     avatar: "/images/avatar-remedial.png",
     video: "remedial-1",
+  },
+  {
+    name: { ar: "MEDUP", en: "MEDUP" },
+    role: { ar: "منصة محتوى طبي · +1M متابع", en: "Medical platform · 1M+ followers" },
+    quote: {
+      ar: "سرعة تسليم مع دقة في النصوص الطبية — توازن نادر. شريك يُعتمد عليه في جدول نشر يومي.",
+      en: "Fast delivery with medically precise captions — a rare balance. A partner you can rely on for a daily publishing schedule.",
+    },
+    avatar: "/images/avatar-medup.png",
   },
 ];
 
@@ -513,7 +512,10 @@ export const footer = {
     en: "Framira is a personal studio sharing hands-on experience in content creation and editing.",
   } as L,
   rights: { ar: "جميع الحقوق محفوظة", en: "All rights reserved" } as L,
+  builtBy: { ar: "تصميم وتطوير", en: "Site by" } as L,
 };
+
+export const MADA_TECH = "https://mada-tech.space";
 
 /* ------------------------------------------------------------------ */
 /* Course page                                                         */

@@ -352,7 +352,7 @@ export function Reviews() {
 export function Faq() {
   const { t, dir } = useLang();
   return (
-    <section className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
+    <section data-track="course-faq" className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
       <SectionHead
         code="07:00"
         kicker={course.faq.kicker}

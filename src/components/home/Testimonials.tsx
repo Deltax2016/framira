@@ -61,11 +61,11 @@ export default function Testimonials() {
     return () => window.clearInterval(idInt);
   }, [interacted, count]);
 
-  /** how far the deck travels between two cards, in px */
+  /** how far the deck travels between two cards, in px.
+      offsetWidth, not the bounding rect — the cards carry a 3D scale. */
   const slotTravel = () => {
-    const card = deck.current?.firstElementChild;
-    const w = card?.getBoundingClientRect().width ?? 480;
-    return Math.max(120, (w * shift) / 100);
+    const card = deck.current?.firstElementChild as HTMLElement | null;
+    return Math.max(120, ((card?.offsetWidth ?? 480) * shift) / 100);
   };
 
   const onPointerDown = (e: PointerEvent) => {

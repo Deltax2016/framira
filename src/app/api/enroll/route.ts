@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { resendConfig } from "@/lib/server/env";
+import { record, clientIp, hashIp } from "@/lib/server/analytics";
 
 export const runtime = "nodejs";
 
@@ -30,6 +31,19 @@ export async function POST(req: Request) {
   if (!name || !contact) {
     return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 400 });
   }
+
+  // logged before the mail attempt: a submission must survive even when the
+  // mail service is unconfigured or down
+  await record({
+    event: "contact_form",
+    ts: new Date().toISOString(),
+    place: type,
+    name,
+    contact,
+    message: message || undefined,
+    userAgent: req.headers.get("user-agent")?.slice(0, 300) ?? undefined,
+    ipHash: hashIp(clientIp(req.headers)),
+  });
 
   const { apiKey, from, notifyTo } = resendConfig();
   if (!apiKey || !notifyTo) {
