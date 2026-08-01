@@ -144,7 +144,10 @@ export default function CourseReel() {
                   id={id}
                   mode="click"
                   rounded="rounded-[1.55rem]"
+                  /* the deck keeps one phone-shaped frame, but not every clip
+                     is 9:16 — letterbox rather than shave the sides off */
                   aspect="9 / 16"
+                  fit="contain"
                   label={
                     i === active
                       ? t({ ar: "من الدورة", en: "From the course" })

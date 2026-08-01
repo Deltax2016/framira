@@ -7,9 +7,11 @@ import {
   useState,
   type PointerEvent,
   type MouseEvent,
+  type CSSProperties,
 } from "react";
 import Image from "next/image";
 import { useLang } from "@/lib/i18n";
+import { media } from "@/lib/media";
 import { testimonialsSection, testimonials } from "@/lib/content";
 import { useNarrow } from "@/lib/use-narrow";
 import { SectionHead } from "@/components/ui";
@@ -229,11 +231,35 @@ function TCard({
 }) {
   const { t, dir } = useLang();
   const [zoom, setZoom] = useState(false);
+  const narrow = useNarrow();
 
   /* a card pushed back in the deck always returns to the small player */
   useEffect(() => {
     if (!active) setZoom(false);
   }, [active]);
+
+  /*
+    The thumb takes the clip's own shape rather than a phone's — not every
+    client films vertically, and forcing 9:16 cropped the square and
+    landscape ones. Both states are inline lengths so the grow animates.
+  */
+  const entry = item.video ? media(item.video) : null;
+  const ratio = entry ? entry.width / entry.height : 9 / 16;
+  const thumbW = narrow ? 96 : 112;
+  const inset = narrow ? 20 : 32;
+  const box: CSSProperties = zoom
+    ? {
+        bottom: 16,
+        insetInlineEnd: 16,
+        width: "calc(100% - 2rem)",
+        height: "calc(100% - 2rem)",
+      }
+    : {
+        bottom: inset,
+        insetInlineEnd: inset,
+        width: thumbW,
+        height: Math.round(thumbW / ratio),
+      };
 
   return (
     <article
@@ -283,20 +309,18 @@ function TCard({
       */}
       {item.video && (
         <div
-          className={`absolute z-20 grid place-items-center overflow-hidden rounded-2xl bg-cinema transition-all duration-[550ms] ease-[cubic-bezier(0.32,0.72,0.24,1)] ${
-            zoom
-              ? "bottom-4 end-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)]"
-              : "bottom-5 end-5 h-[171px] w-24 sm:bottom-8 sm:end-8 sm:h-[199px] sm:w-28"
-          }`}
+          className="absolute z-20 grid place-items-center overflow-hidden rounded-2xl bg-cinema transition-all duration-[550ms] ease-[cubic-bezier(0.32,0.72,0.24,1)]"
+          style={box}
           /* on a back card the click must still bring the card forward */
           onClick={active ? (e) => e.stopPropagation() : undefined}
         >
           <SmartVideo
             id={item.video}
-            aspect="9 / 16"
             rounded="rounded-xl"
             showDuration={zoom}
-            className="h-full w-auto max-w-full border-[3px] border-ink shadow-phone"
+            /* contain: the card is never the clip's shape once it is blown up */
+            fit="contain"
+            className="h-full w-full border-[3px] border-ink shadow-phone"
           />
 
           {/* collapsed: the whole thumb is one big "open" target */}

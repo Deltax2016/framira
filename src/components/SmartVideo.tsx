@@ -27,8 +27,14 @@ type Props = {
   rounded?: string;
   showDuration?: boolean;
   label?: string;
-  /** override the source aspect ratio, e.g. "9 / 16" — video is cover-cropped */
+  /** override the source aspect ratio, e.g. "9 / 16" */
   aspect?: string;
+  /**
+   * How the picture sits in the box when `aspect` disagrees with the source.
+   * "cover" crops to fill; "contain" letterboxes so the whole frame shows —
+   * use it whenever the clip may not share the box's shape.
+   */
+  fit?: "cover" | "contain";
 };
 
 export default function SmartVideo({
@@ -39,6 +45,7 @@ export default function SmartVideo({
   showDuration = true,
   label,
   aspect,
+  fit = "cover",
 }: Props) {
   const entry = media(id);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -197,7 +204,9 @@ export default function SmartVideo({
       />
       <video
         ref={videoRef}
-        className="absolute inset-0 h-full w-full object-cover"
+        className={`absolute inset-0 h-full w-full ${
+          fit === "contain" ? "object-contain" : "object-cover"
+        }`}
         poster={entry.poster}
         muted={mode === "ambient"}
         loop={mode === "ambient"}

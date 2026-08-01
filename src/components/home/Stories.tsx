@@ -6,6 +6,7 @@ import { useLang } from "@/lib/i18n";
 import { storiesSection, stories } from "@/lib/content";
 import { useGsap, gsap } from "@/lib/gsap";
 import { useNarrow } from "@/lib/use-narrow";
+import { media } from "@/lib/media";
 import { SectionHead } from "@/components/ui";
 import SmartVideo from "@/components/SmartVideo";
 import Icon from "@/components/Icon";
@@ -177,6 +178,9 @@ export default function Stories() {
   );
 }
 
+/** each clip's width as a share of the deck, leaving room for the tilt */
+const CARD_W = 0.62;
+
 /**
  * Narrow screens have no room for two phones side by side, so the pair
  * becomes a deck: the second clip sits tilted behind the first, and tapping
@@ -196,27 +200,42 @@ function VideoDeck({ videos }: { videos: string[] }) {
     );
   }
 
+  // Each clip keeps its own shape — a fixed 9:16 frame cropped the square and
+  // landscape ones. Cards are 62% of the deck's width, so the deck hugs the
+  // tallest of the pair (plus room for the tilted one behind) instead of
+  // leaving a column of dead space under a square clip.
+  const ratioOf = (v: string) => {
+    const e = media(v);
+    return e ? e.width / e.height : 9 / 16;
+  };
+  const tallest = Math.min(...videos.map(ratioOf));
+
   return (
-    <div className="relative h-[340px] w-full max-w-[300px] select-none">
+    <div
+      className="relative w-full max-w-[300px] select-none"
+      style={{ aspectRatio: tallest / (CARD_W * 1.06) }}
+    >
       {videos.map((v, j) => {
         const isFront = j === front;
+        const ratio = ratioOf(v);
         return (
           <div
             key={v}
-            className="absolute top-0 aspect-[9/16] h-full transition-[transform,opacity] duration-[600ms] ease-[cubic-bezier(0.32,0.72,0.24,1)]"
+            className="absolute top-1/2 transition-[transform,opacity] duration-[600ms] ease-[cubic-bezier(0.32,0.72,0.24,1)]"
             style={{
               left: "50%",
+              width: `${CARD_W * 100}%`,
+              aspectRatio: ratio,
               zIndex: isFront ? 20 : 10,
               opacity: isFront ? 1 : 0.78,
               // the back clip stays inside the card — the article clips overflow
               transform: isFront
-                ? "translateX(-50%) translateY(0) scale(1) rotate(0deg)"
-                : "translateX(-22%) translateY(-4%) scale(0.82) rotate(6deg)",
+                ? "translate(-50%, -50%) scale(1) rotate(0deg)"
+                : "translate(-22%, -54%) scale(0.82) rotate(6deg)",
             }}
           >
             <SmartVideo
               id={v}
-              aspect="9 / 16"
               className="h-full w-full border-[4px] border-ink shadow-phone"
               rounded="rounded-[1.4rem]"
               showDuration={isFront}
