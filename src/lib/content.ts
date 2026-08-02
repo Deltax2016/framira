@@ -518,6 +518,18 @@ export const footer = {
 export const MADA_TECH = "https://mada-tech.space";
 
 /* ------------------------------------------------------------------ */
+/* Mada-Tech analytics                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The script tracks page views on its own; we only add the two moments it
+ * cannot infer — someone heading for the course, and someone opening
+ * WhatsApp. The key is write-only and ships in the page source by design.
+ */
+export const ANALYTICS_SRC = "https://analytics.mada-tech.space/ea.js";
+export const ANALYTICS_KEY = "ea_BaEULgxfWE2Q2E7X80JQcAXLkngkPuFN";
+
+/* ------------------------------------------------------------------ */
 /* Course page                                                         */
 /* ------------------------------------------------------------------ */
 

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Zain, IBM_Plex_Sans_Arabic, IBM_Plex_Mono } from "next/font/google";
+import Script from "next/script";
 import { LangProvider } from "@/lib/i18n";
+import { ANALYTICS_SRC, ANALYTICS_KEY } from "@/lib/content";
 import Analytics from "@/components/Analytics";
 import "./globals.css";
 
@@ -55,6 +57,7 @@ export default function RootLayout({
           {children}
           <Analytics />
         </LangProvider>
+        <Script src={ANALYTICS_SRC} data-key={ANALYTICS_KEY} />
       </body>
     </html>
   );

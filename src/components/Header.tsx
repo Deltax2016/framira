@@ -71,6 +71,7 @@ export default function Header() {
 
   return (
     <header
+      data-track="header"
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled || open
           ? "border-b border-line bg-cream/85 backdrop-blur-xl"

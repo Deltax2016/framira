@@ -21,6 +21,22 @@ const SESSION_KEY = "framira-session";
 
 type Payload = Record<string, unknown>;
 
+declare global {
+  interface Window {
+    /** injected by the Mada-Tech script in the root layout */
+    ea?: (name: string, props?: Payload) => void;
+  }
+}
+
+/** Mada-Tech event. Silent if the script is blocked or still loading. */
+function ea(name: string, props?: Payload): void {
+  try {
+    window.ea?.(name, props);
+  } catch {
+    /* an analytics failure is never worth breaking a click over */
+  }
+}
+
 function id(): string {
   return crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
@@ -94,20 +110,37 @@ export default function Analytics() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
-  /* every WhatsApp click, wherever it sits on the page */
+  /*
+    Two intents the page-view tracking can't see: leaving for WhatsApp, and
+    heading into the course. One delegated listener beats wiring a handler
+    into every button scattered across the hero, pricing, footer and header.
+  */
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const link = (e.target as Element | null)?.closest?.<HTMLAnchorElement>("a[href]");
-      if (!link || !/(?:wa\.me|whatsapp\.com)/i.test(link.href)) return;
-      const who = ids.current;
-      send({
-        event: "whatsapp",
-        visitorId: who?.visitor,
-        sessionId: who?.session,
-        path: pathname,
-        lang,
-        place: placeOf(link),
-      });
+      if (!link) return;
+      const place = placeOf(link);
+
+      if (/(?:wa\.me|whatsapp\.com)/i.test(link.href)) {
+        const who = ids.current;
+        send({
+          event: "whatsapp",
+          visitorId: who?.visitor,
+          sessionId: who?.session,
+          path: pathname,
+          lang,
+          place,
+        });
+        ea("whatsapp_click", { place, path: pathname, lang });
+        return;
+      }
+
+      // already on the course page, so the header button is a no-op there
+      const toCourse =
+        link.origin === window.location.origin &&
+        link.pathname.startsWith("/course") &&
+        !pathname.startsWith("/course");
+      if (toCourse) ea("course_click", { place, path: pathname, lang });
     };
     document.addEventListener("click", onClick, true);
     return () => document.removeEventListener("click", onClick, true);
